@@ -1,0 +1,1 @@
+Cumulative M1-M3 patch. Extract into GUYS-TEAM root. npm ci; npm test; npm run build. Commit only patch files. Deploy Netlify and Render. No game-host upload required. Verify health release M3. Private invite opens multiplayer and prefills room code; user signs in and presses Join. Test two distinct accounts. Prototype arena only; no original-engine multiplayer yet.

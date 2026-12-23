@@ -14,3 +14,8 @@ test('restore and detect changes',()=>{const s=storage(),a=createSaveStore(s,id)
 test('guest isolation',()=>{const s=storage(),a=createSaveStore(s,id),g=createSaveStore(s,'');a.initialize(value);g.initialize();assert.equal(s.getItem(g.key),null);assert.notEqual(a.key,g.key)});
 test('null restore clears only account',()=>{const s=storage(),a=createSaveStore(s,id);s.setItem(saveKey(''),'guest');a.initialize(value);a.initialize(null);assert.equal(s.getItem(a.key),null);assert.equal(s.getItem(saveKey('')),'guest')});
 test('undefined preserves local',()=>{const s=storage(),a=createSaveStore(s,id);a.initialize(value);a.initialize(undefined);assert.equal(JSON.parse(s.getItem(a.key)).data.xp,1)});
+
+test('production origin accepts only trusted parent',async()=>{
+ const previous=globalThis.location;
+ try {globalThis.location={hostname:'dancing-gumption-6ba517.netlify.app'};const prod=await import('../games/cursebound/engine/platform-protocol.mjs?production');assert.equal(prod.PLATFORM_ORIGIN,'https://guys-team-web.netlify.app');assert.deepEqual(prod.parseInit({...event,origin:prod.PLATFORM_ORIGIN},parent),{scope:id,value});assert.equal(prod.parseInit(event,parent),null);assert.equal(prod.parseInit({...event,origin:prod.PLATFORM_ORIGIN,source:{}},parent),null);}finally{if(previous===undefined)delete globalThis.location;else globalThis.location=previous;}
+});

@@ -1,0 +1,13 @@
+import {Combat} from './cursebound-combat.mjs';
+import {Room} from '@colyseus/core';
+import {MessageBudget,validToken} from './security.mjs';
+import {verifyPlayer} from './competitive.mjs';
+import {LobbyState} from './cursebound-lobby-state.mjs';
+export class CurseboundLobby extends Room {
+ maxClients=4;
+ lobby=new LobbyState();budgets=new Map();combat=null;inputs=new Map();frame=0;
+ async onAuth(_client,options){if(!validToken(options?.token))throw Error('Sign in required');const uid=await verifyPlayer(options.token);if(!uid)throw Error('Invalid account');return {uid};}
+ onCreate(options){this.setPrivate(options.private===true);this.onMessage('select',(c,v)=>{if(this.budgets.get(c.sessionId)?.allow())this.lobby.select(c.sessionId,v);});this.onMessage('ready',(c,v)=>{if(this.budgets.get(c.sessionId)?.allow())this.lobby.ready(c.sessionId,v);});this.onMessage('prepare',c=>{if(this.budgets.get(c.sessionId)?.allow()&&this.lobby.prepare(c.sessionId)){void this.lock();this.combat=new Combat([...this.lobby.players.keys()]);}});this.onMessage('combat-input',(c,d)=>{if(this.inputs.get(c.sessionId)?.allow())this.combat?.input(c.sessionId,d);});this.setSimulationInterval(()=>{this.combat?.step();this.frame++;if(this.combat&&this.frame%2===0)this.broadcast('combat',this.combat.snapshot());if(this.frame%6===0)this.broadcast('lobby',this.lobby.snapshot());},1000/30);}
+ onJoin(c,_options,auth){if(!auth?.uid)throw Error('Sign in required');this.lobby.join(c.sessionId,auth.uid);this.budgets.set(c.sessionId,new MessageBudget());this.inputs.set(c.sessionId,new MessageBudget({capacity:40,perSecond:30}));}
+ async onLeave(c,consented){if(this.combat&&!consented&&this.combat.phase==='playing'&&this.budgets.has(c.sessionId)){this.combat.connection(c.sessionId,false);try{await this.allowReconnection(c,15);this.combat.connection(c.sessionId,true);return;}catch{}}if(!this.budgets.delete(c.sessionId))return;this.inputs.delete(c.sessionId);if(this.combat){this.combat.leave(c.sessionId);return;}this.lobby.leave(c.sessionId);if(this.lobby.phase==='waiting'&&this.lobby.players.size<4)void this.unlock();}
+}

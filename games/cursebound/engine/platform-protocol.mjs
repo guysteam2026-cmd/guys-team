@@ -1,5 +1,5 @@
 export const VERSION = 1;
-export const PLATFORM_ORIGIN = 'http://localhost:3000';
+export const PLATFORM_ORIGIN = ['localhost','127.0.0.1'].includes(globalThis.location?.hostname) || !globalThis.location ? 'http://localhost:3000' : 'https://guys-team-web.netlify.app';
 export const BASE_KEY = 'oyn:cursebound';
 export function validScope(scope) {
  return typeof scope === 'string' && (scope === '' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(scope));

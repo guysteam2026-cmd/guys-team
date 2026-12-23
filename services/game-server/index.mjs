@@ -1,3 +1,4 @@
+import {CurseboundLobby} from './cursebound-lobby.mjs';
 import {MessageBudget,validHit,validToken} from './security.mjs';
 import {Server,Room} from '@colyseus/core';
 import {WebSocketTransport} from '@colyseus/ws-transport';
@@ -14,5 +15,5 @@ class Arena extends Room {
  onJoin(client,options,auth){const uid=auth?.uid;if(uid&&[...this.identities.values()].includes(uid))throw Error('Account already joined');this.match.add(client.sessionId);this.budgets.set(client.sessionId,new MessageBudget());this.identities.set(client.sessionId,uid);}
  async onLeave(client,consented){this.match.connection(client.sessionId,false);if(!consented){try{await this.allowReconnection(client,15);this.match.connection(client.sessionId,true);return;}catch{}}this.budgets.delete(client.sessionId);this.match.remove(client.sessionId);if(this.match.phase==='waiting')this.identities.delete(client.sessionId);}
 }
-const server=createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:true}));}else{res.writeHead(404);res.end();}});
-const gameServer=new Server({transport:new WebSocketTransport({server})});gameServer.define('arena',Arena);await gameServer.listen(Number(process.env.PORT||2567));console.log('GUYS Multiplayer :2567');
+const server=createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:true,release:'M3',rooms:['arena','cursebound_lobby']}));}else{res.writeHead(404);res.end();}});
+const gameServer=new Server({transport:new WebSocketTransport({server})});gameServer.define('arena',Arena);gameServer.define('cursebound_lobby',CurseboundLobby);await gameServer.listen(Number(process.env.PORT||2567));console.log('GUYS Multiplayer :2567');

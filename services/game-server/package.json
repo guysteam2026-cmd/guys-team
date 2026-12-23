@@ -1,0 +1,13 @@
+{
+    "name":  "@guys-team/game-server",
+    "private":  true,
+    "version":  "1.0.0-rc.1",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "node --env-file=.env index.mjs"
+                },
+    "dependencies":  {
+                         "@colyseus/core":  "^0.16.0",
+                         "@colyseus/ws-transport":  "^0.16.0"
+                     }
+}

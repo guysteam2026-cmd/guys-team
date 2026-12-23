@@ -1,0 +1,10 @@
+{
+  "live_database_rls": false,
+  "authenticated_multiplayer_and_reconnection": false,
+  "tls_and_origin_isolation": false,
+  "dependency_audit": false,
+  "load_test": false,
+  "backup_restore": false,
+  "independent_security_review": false,
+  "release_owner_approval": false
+}

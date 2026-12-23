@@ -1,0 +1,21 @@
+{
+  "name": "guys-team",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @guys-team/web",
+    "build": "npm run build -w @guys-team/web",
+    "test": "node --test tests/*.test.mjs",
+    "server": "npm run dev -w @guys-team/game-server",
+    "start": "npm run start -w @guys-team/web",
+    "release:check": "node scripts/check-release.mjs"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  }
+}

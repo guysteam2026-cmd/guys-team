@@ -1,0 +1,1 @@
+V1.1 RC1 — independent multiplayer prototype. Isometric Canvas renderer with interpolation; completed-match departure no longer mutates results. 26 unit tests pass. Original compiled OYN engine not integrated. Live browser, Supabase, Colyseus and Next build unverified. Not production release.

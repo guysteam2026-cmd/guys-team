@@ -5,7 +5,8 @@ import {runInNewContext} from 'node:vm';
 const root=new URL('../games/cursebound/',import.meta.url);
 const original=readFileSync(new URL('assets/index-mM9nACsS.js',root),'utf8');
 const hash=createHash('sha256').update(original).digest('hex');
-if(hash!=='15869c21bc37f4149b2ece4cbc375759a0179c7a77f8511492e694a8c24e0dce')throw Error('Unknown original engine bundle; review hooks before porting');
+// Accept exactly the original archived CRLF bytes or Git's equivalent LF checkout.
+if(!['15869c21bc37f4149b2ece4cbc375759a0179c7a77f8511492e694a8c24e0dce','151886ca5e146b48b6840325f39cb6deeafb0ce340b3b64562ff98710f4395a3'].includes(hash))throw Error('Unknown original engine bundle; review hooks before porting');
 function replaceOnce(text,from,to){if(text.split(from).length!==2)throw Error('Hook not unique: '+from);return text.replace(from,to);}
 let online=replaceOnce(original,'let s=new Kk(n,o),c=s.cam','if(globalThis.__CURSEBOUND_M5__){try{await runNativeOnline({g:n,assets:o,Renderer:Kk,Input:Tt,Hud:XT,Match:eo,states:T,phases:lt,events:E,actions:ln,kits:Hr,maps:Nt,command:at,boot:globalThis.__CURSEBOUND_M5__,load:Zk,progress:Qk,preferences:y,profile:bi});}catch(error){globalThis.__CURSEBOUND_M5__.fail(String(error));}return}let s=new Kk(n,o),c=s.cam');
 online=replaceOnce(online,'var vi={key:`oyn:cursebound`','var vi={key:`oyn:cursebound:online-m5`');

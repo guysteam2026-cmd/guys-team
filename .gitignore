@@ -18,3 +18,5 @@ coverage/
 *.zip
 *.7z
 *.bak
+
+.cursebound-outbox/

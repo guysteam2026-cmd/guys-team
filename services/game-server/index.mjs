@@ -1,4 +1,4 @@
-import {CurseboundFullRoom} from './cursebound-full-room.mjs';
+import {CurseboundFullRoom,CurseboundRankedRoom} from './cursebound-full-room.mjs';
 import {startResultWorker} from './cursebound-results.mjs';
 import {CurseboundLobby,CurseboundNativeLobby} from './cursebound-lobby.mjs';
 import {MessageBudget,validHit,validToken} from './security.mjs';
@@ -17,5 +17,5 @@ class Arena extends Room {
  onJoin(client,options,auth){const uid=auth?.uid;if(uid&&[...this.identities.values()].includes(uid))throw Error('Account already joined');this.match.add(client.sessionId);this.budgets.set(client.sessionId,new MessageBudget());this.identities.set(client.sessionId,uid);}
  async onLeave(client,consented){this.match.connection(client.sessionId,false);if(!consented){try{await this.allowReconnection(client,15);this.match.connection(client.sessionId,true);return;}catch{}}this.budgets.delete(client.sessionId);this.match.remove(client.sessionId);if(this.match.phase==='waiting')this.identities.delete(client.sessionId);}
 }
-const server=createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:true,release:'M12',rooms:['arena','cursebound_lobby','cursebound_native','cursebound_full']}));}else{res.writeHead(404);res.end();}});
-const gameServer=new Server({transport:new WebSocketTransport({server})});gameServer.define('arena',Arena);gameServer.define('cursebound_lobby',CurseboundLobby);gameServer.define('cursebound_native',CurseboundNativeLobby);gameServer.define('cursebound_full',CurseboundFullRoom);startResultWorker();await gameServer.listen(Number(process.env.PORT||2567));console.log('GUYS Multiplayer :2567');
+const server=createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:true,release:'M13',rooms:['arena','cursebound_lobby','cursebound_native','cursebound_full','cursebound_ranked']}));}else{res.writeHead(404);res.end();}});
+const gameServer=new Server({transport:new WebSocketTransport({server})});gameServer.define('arena',Arena);gameServer.define('cursebound_lobby',CurseboundLobby);gameServer.define('cursebound_native',CurseboundNativeLobby);gameServer.define('cursebound_full',CurseboundFullRoom);gameServer.define('cursebound_ranked',CurseboundRankedRoom);startResultWorker();await gameServer.listen(Number(process.env.PORT||2567));console.log('GUYS Multiplayer :2567');

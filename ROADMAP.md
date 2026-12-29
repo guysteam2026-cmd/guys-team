@@ -9,3 +9,7 @@
 | M10 | Timing and quality settings, touch path; real-device/WAN gate pending |
 | M11 | Auth, validation, rate limits, reconnection; production security/load gate pending |
 | M12 | Local RC, tests, docs, deployment packages; production acceptance pending |
+| M12.1 | Dependency security hotfix and compatibility adapter; local audit clean |
+| M12.2 | Official Netlify/Render synchronized release; CI and live verification required |
+| M12.3 | Direct room invitation, login return, strict game selection; local browser acceptance passed |
+| M12.4 | Full live two-account round and result verification pending |

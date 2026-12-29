@@ -1,5 +1,9 @@
 export const VERSION = 1;
 export const PLATFORM_ORIGIN = ['localhost','127.0.0.1'].includes(globalThis.location?.hostname) || !globalThis.location ? 'http://localhost:3000' : 'https://guys-team-web.netlify.app';
+export const PLATFORM_ORIGINS = Object.freeze(PLATFORM_ORIGIN.startsWith('http://localhost')
+ ? [PLATFORM_ORIGIN]
+ : [PLATFORM_ORIGIN, 'https://deploy-preview-1--guys-team-web.netlify.app']);
+export const trustedPlatformOrigin = origin => PLATFORM_ORIGINS.includes(origin);
 export const BASE_KEY = 'oyn:cursebound';
 export function validScope(scope) {
  return typeof scope === 'string' && (scope === '' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(scope));
@@ -9,7 +13,8 @@ export function validSave(value) {
 }
 export function parseInit(event, parent) {
  const d=event.data;
- if(event.origin!==PLATFORM_ORIGIN || event.source!==parent || d?.version!==VERSION || d.type!=='GUYS_CLOUD_INIT' || !validScope(d.scope)) return null;
+ if(!trustedPlatformOrigin(event.origin) || event.source!==parent || d?.version!==VERSION || d.type!=='GUYS_CLOUD_INIT' || !validScope(d.scope)) return null;
+ if(event.origin!==PLATFORM_ORIGIN && d.scope!=='') return null;
  if(d.value!==undefined && d.value!==null && !validSave(d.value)) return null;
  return {scope:d.scope,value:d.value};
 }

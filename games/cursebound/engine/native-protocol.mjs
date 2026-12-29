@@ -27,3 +27,11 @@ export function parentOrigin(location){
  const host=location.hostname;
  return ['localhost','127.0.0.1'].includes(host)?'http://localhost:3000':'https://guys-team-web.netlify.app';
 }
+
+export function trustedNativeOrigins(location){
+ const origin=parentOrigin(location);
+ return origin.startsWith('http://localhost')?[origin]:[origin,'https://deploy-preview-1--guys-team-web.netlify.app'];
+}
+export function acceptsTrustedNativeMessage(e,parent,location,channel,pinned=null){
+ return trustedNativeOrigins(location).includes(e?.origin)&&(!pinned||e.origin===pinned)&&acceptsMessage(e,parent,e.origin,channel);
+}

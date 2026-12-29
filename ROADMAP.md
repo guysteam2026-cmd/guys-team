@@ -13,3 +13,14 @@
 | M12.2 | Official Netlify/Render synchronized release; CI and live verification required |
 | M12.3 | Direct room invitation, login return, strict game selection; local browser acceptance passed |
 | M12.4 | Full live two-account round and result verification pending |
+
+| M13 | Competitive release candidate |
+|---|---|
+| M13.1 | Separate public ranked 1v1 FIFO queue |
+| M13.2 | Atomic Elo, seasonal ranks, idempotency |
+| M13.3 | Monthly UTC season and top 50 leaderboard |
+| M13.4 | Own match history plus old casual backfill |
+| M13.5 | Existing friends/blocks and typed casual invitation; casual group rooms |
+| M13.6 | Extended reconnect, loading readiness recovery |
+| M13.7 | Server authority, input validation, same-account queue guard, pair rating cap |
+| M13.8 | 99 local tests, SQL and 24-socket smoke; live deployment and ranked acceptance pending |

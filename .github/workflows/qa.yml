@@ -11,5 +11,6 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: node scripts/test-cursebound-m12-network.mjs
+      - run: node scripts/m12-natural-completion-qa.mjs
       - run: npm run build
       - run: npm audit --audit-level=high

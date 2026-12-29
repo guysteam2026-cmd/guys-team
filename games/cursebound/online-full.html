@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141b4a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <title>CURSEBOUND — Online M12</title>
+  <script type="module" src="./engine/native-bridge.mjs?v=13"></script>
+  <style>#m5-status{position:fixed;top:8px;right:8px;z-index:9999;padding:6px 10px;background:#101629dd;color:#fff;border-radius:8px;font:600 12px system-ui;pointer-events:none;max-width:38vw}#view:focus{outline:none}@media(max-width:520px){#m5-status{top:68px;font-size:10px;max-width:46vw}}</style>
+  <link rel="stylesheet" crossorigin href="./assets/index-URhHm9mu.css">
+</head>
+<body>
+  <div id="m5-status" role="status">Connecting to GUYS TEAM…</div>
+  <div id="view" tabindex="0"><canvas id="c"></canvas></div>
+  <div id="hud">
+    <div id="tags"></div>
+    <div id="top"><div id="chips" dir="ltr"></div><div id="clock" dir="ltr">3:00</div></div>
+    <button id="pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <div id="status" dir="ltr"><div id="hp"><b></b></div><div id="pow"><b></b></div><div id="guard"><b></b></div></div>
+    <div id="combo"></div><div id="banner" role="status"></div><div id="dead"></div><div id="clash"><i></i></div>
+    <div id="pad" dir="ltr">
+      <div class="stick"><div class="knob"></div></div>
+      <div class="keys" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+      <div class="btns">
+        <button data-b="block" data-n="block"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/></svg><kbd>F</kbd></button>
+        <button data-b="dash" data-n="dash"><svg viewBox="0 0 24 24"><path d="M4 5l7 7-7 7V5zm8 0l8 7-8 7V5z"/></svg><kbd>Shift</kbd><s></s><s></s><s></s></button>
+        <button data-b="jump" data-n="jump"><svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v8H9v-8H4z"/></svg><kbd>Space</kbd></button>
+        <button data-b="s1" class="sk"><i class="ic"></i><span></span><u></u><kbd>1</kbd></button>
+        <button data-b="s2" class="sk"><i class="ic"></i><span></span><u></u><kbd>2</kbd></button>
+        <button data-b="s3" class="sk"><i class="ic"></i><span></span><u></u><kbd>3</kbd></button>
+        <button data-b="s4" class="sk"><i class="ic"></i><span></span><u></u><kbd>4</kbd></button>
+        <button data-b="ult"><span></span><kbd>G</kbd></button>
+        <button data-b="attack" data-n="attack"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 6.200L20 4l-2.4 5.700L23 12l-5.4 2.300L20 20l-5.4-3.200L12 23l-2.6-6.200L4 20l2.4-5.700L1 12l5.4-2.300L4 4l5.4 3.200z"/></svg><kbd class="mouse"></kbd></button>
+      </div>
+    </div>
+  </div>
+  <div id="screen" class="screen off"></div>
+  <div id="load"><img src="./icon-192.png" alt="" /><span></span><div><b></b></div></div>
+
+</body>
+</html>

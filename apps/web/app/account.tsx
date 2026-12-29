@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState,type FormEvent} from 'react';
+import {invitePath} from './cursebound-invite.mjs';
 import {createClient,type Session} from '@supabase/supabase-js';
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -9,6 +10,7 @@ export default function Account({ar}:{ar:boolean}){
  const [session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<'login'|'signup'|'reset'|'update'>('login');
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{if(!db){setReady(true);return;}let active=true;const {data:{subscription}}=db.auth.onAuthStateChange((event,s)=>{if(!active)return;setSession(s);setReady(true);if(event==='PASSWORD_RECOVERY')setMode('update');});return()=>{active=false;subscription.unsubscribe();};},[]);
+ useEffect(()=>{if(!session||mode==='update')return;const params=new URLSearchParams(window.location.search);const code=params.get('curseboundRoom');const path=invitePath(code);if(path)window.location.replace(path);},[session,mode]);
  const uid=session?.user.id;
  useEffect(()=>{setName('');if(!db||!uid)return;let active=true;db.from('profiles').select('display_name').eq('id',uid).single().then(({data,error})=>{if(active){if(error)setMessage(error.message);else setName(data.display_name);}});return()=>{active=false;};},[uid]);
  async function submit(e:FormEvent){e.preventDefault();if(!db||busy)return;setBusy(true);setMessage('');try{

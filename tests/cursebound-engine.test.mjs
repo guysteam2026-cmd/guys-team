@@ -19,3 +19,18 @@ test('production origin accepts only trusted parent',async()=>{
  const previous=globalThis.location;
  try {globalThis.location={hostname:'dancing-gumption-6ba517.netlify.app'};const prod=await import('../games/cursebound/engine/platform-protocol.mjs?production');assert.equal(prod.PLATFORM_ORIGIN,'https://guys-team-web.netlify.app');assert.deepEqual(prod.parseInit({...event,origin:prod.PLATFORM_ORIGIN},parent),{scope:id,value});assert.equal(prod.parseInit(event,parent),null);assert.equal(prod.parseInit({...event,origin:prod.PLATFORM_ORIGIN,source:{}},parent),null);}finally{if(previous===undefined)delete globalThis.location;else globalThis.location=previous;}
 });
+
+test('preview accepts guest only and rejects lookalike domains',async()=>{
+ const previous=globalThis.location;
+ try{
+  globalThis.location={hostname:'dancing-gumption-6ba517.netlify.app'};
+  const {parseInit,PLATFORM_ORIGINS}=await import('../games/cursebound/engine/platform-protocol.mjs?previewhotfix');
+  const origin='https://deploy-preview-1--guys-team-web.netlify.app';
+  const guest={...event,origin,data:{...event.data,scope:'',value:null}};
+  assert(PLATFORM_ORIGINS.includes(origin));
+  assert.deepEqual(parseInit(guest,parent),{scope:'',value:null});
+  assert.equal(parseInit({...event,origin},parent),null);
+  assert.equal(parseInit({...guest,origin:origin+'.evil.example'},parent),null);
+  assert.equal(parseInit({...guest,source:{}},parent),null);
+ }finally{if(previous===undefined)delete globalThis.location;else globalThis.location=previous;}
+});

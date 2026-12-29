@@ -1,3 +1,15 @@
-M1 archive audit: done. M2 mode selector and prototype server wiring: implemented, live validation pending. M3 live rooms/invitations; M4 character/map selection; M5 original engine remote avatars; M6 movement; M7 combat; M8 authoritative damage; M9 saves/results; M10 performance; M11 reconnect/security; M12 release QA.
-
-M3 candidate: invitations and handshake implemented; live acceptance pending. M4 follows live acceptance.
+# GUYS TEAM / CURSEBOUND multiplayer
+| Stage | Local implementation / acceptance |
+|---|---|
+| M1–M5 | Prior baseline preserved |
+| M6 | Original physics and movement on server, visual interpolation/extrapolation |
+| M7 | Original skills, fighter roster, map selection and render effects |
+| M8 | Original authoritative combat, scoring, respawn and integrity checks |
+| M9 | Results, server-only RPC/XP and outbox; live DB gate pending |
+| M10 | Timing and quality settings, touch path; real-device/WAN gate pending |
+| M11 | Auth, validation, rate limits, reconnection; production security/load gate pending |
+| M12 | Local RC, tests, docs, deployment packages; production acceptance pending |
+| M12.1 | Dependency security hotfix and compatibility adapter; local audit clean |
+| M12.2 | Official Netlify/Render synchronized release; CI and live verification required |
+| M12.3 | Direct room invitation, login return, strict game selection; local browser acceptance passed |
+| M12.4 | Full live two-account round and result verification pending |

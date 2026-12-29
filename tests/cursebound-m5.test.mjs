@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {Combat} from '../services/game-server/cursebound-combat.mjs';
+import {validSnapshot,validInput,acceptsMessage,validChannel,MAP_IDS,SLOT_IDS,parentOrigin} from '../games/cursebound/engine/native-protocol.mjs';
+const make=(map='arena',ids=['a','b'])=>new Combat(ids,{map,native:true,slots:{a:1,b:3,c:2,d:4}});
+const start=c=>{for(const p of c.players.values())assert(c.markLoaded(p.id));return c};
+const input=(seq=0,x=0,z=0,other={})=>({seq,x,z,guard:false,jump:false,attack:false,...other});
+test('M5 ready barrier: server clock and inputs stay frozen until all engines ready',()=>{const c=make();assert.equal(c.phase,'loading');assert(!c.input('a',input()));assert(c.markLoaded('a'));assert(!c.markLoaded('outsider'));for(let i=0;i<100;i++)c.step();assert.equal(c.tickNo,0);assert.equal(c.phase,'loading');assert(c.markLoaded('b'));assert.equal(c.phase,'playing');assert(c.input('a',input(0,1)));c.step();assert.equal(c.tickNo,1);});
+test('markLoaded is idempotent and disconnect removes loading readiness',()=>{const c=make();c.markLoaded('a');c.markLoaded('a');assert.equal(c.loaded.size,1);c.connection('a',false);assert(!c.markLoaded('a'));c.markLoaded('b');assert.equal(c.phase,'loading');c.connection('a',true);c.markLoaded('a');assert.equal(c.phase,'playing');});
+test('loading timeout ends without winner',()=>{const c=make();for(let i=0;i<2700;i++)c.step();assert.equal(c.phase,'finished');assert.equal(c.reason,'load-timeout');assert.equal(c.winner,null);});
+test('loading departure cancels match',()=>{const c=make();c.leave('b');assert.equal(c.reason,'player-left');assert.equal(c.phase,'finished');});
+test('native snapshots preserve actual selected model slot, map, IDs and valid motion/attack state',()=>{const c=start(make('garden',['a','b','c','d']));for(let i=0;i<90;i++){c.input('a',input(i,.7,-.5,{jump:i===0,attack:i%15===0}));c.step();assert(validSnapshot(c.snapshot(),'a'));}assert.deepEqual(c.snapshot().players.map(p=>p.slot),[1,3,2,4]);assert.equal(c.snapshot().map,'garden');assert(c.snapshot().players[0].attackTick>0);assert(Math.abs(c.snapshot().players[0].yaw)<=Math.PI);});
+test('all map spawn positions are valid and avoid original collision rectangles',()=>{for(const map of Object.keys(MAP_IDS)){const c=start(make(map,['a','b','c','d']));for(const p of c.players.values())assert(!c.blocked(p.x,p.z),map+': '+p.id);assert(validSnapshot(c.snapshot(),'a'));}});
+test('original roof pits prohibit passage even at bound',()=>{const c=start(make('roofs'));c.players.get('a').z=-4;c.players.get('a').x=4.5;for(let i=0;i<60;i++){c.input('a',input(i,1));c.step();}assert(c.players.get('a').x<=4.64);});
+test('HP, yaw, attack and position remain authoritative',()=>{const c=start(make());c.players.get('b').x=1.9;c.input('a',input(0,0,0,{attack:true,hp:999,xPos:999,damage:500}));c.step();assert.equal(c.players.get('a').hp,100);assert.equal(c.players.get('b').hp,85);assert.equal(c.snapshot().players[0].attackTick,1);});
+test('snapshot rejects fake/non-native, duplicated players, malformed coords, wrong slot, wrong session',()=>{const s=make().snapshot();assert(validSnapshot(s,'a'));assert(!validSnapshot(s,'x'));assert(!validSnapshot({...s,native:false},'a'));assert(!validSnapshot({...s,players:[s.players[0],s.players[0]]},'a'));assert(!validSnapshot({...s,players:[{...s.players[0],y:NaN},s.players[1]]},'a'));assert(!validSnapshot({...s,players:[{...s.players[0],slot:7},s.players[1]]},'a'));});
+test('bridge accepts only expected channel and source+origin',()=>{const p={},o='http://localhost:3000',c='a'.repeat(32),e={source:p,origin:o,data:{version:5,channel:c}};assert(validChannel(c));assert(!validChannel('bad'));assert(acceptsMessage(e,p,o,c));assert(!acceptsMessage({...e,source:{}},p,o,c));assert(!acceptsMessage({...e,origin:'https://evil.invalid'},p,o,c));assert(!acceptsMessage({...e,data:{...e.data,channel:'b'.repeat(32)}},p,o,c));assert(!acceptsMessage({...e,data:{...e.data,version:1}},p,o,c));});
+test('bridge validates controls and rejects forged values',()=>{assert(validInput(input()));assert(!validInput(input(0,2)));assert(!validInput(input(0,0,Infinity)));assert(!validInput({...input(),jump:'yes'}));});
+test('exact original asset mapping and solo runtime untouched',()=>{assert.deepEqual(SLOT_IDS,['farqa','hibra','mawja','ranna']);assert.equal(MAP_IDS.arena,'square');assert.equal(parentOrigin({hostname:'localhost'}),'http://localhost:3000');const original=readFileSync(new URL('../games/cursebound/assets/index-mM9nACsS.js',import.meta.url));assert(['15869c21bc37f4149b2ece4cbc375759a0179c7a77f8511492e694a8c24e0dce','151886ca5e146b48b6840325f39cb6deeafb0ce340b3b64562ff98710f4395a3'].includes(createHash('sha256').update(original).digest('hex')),'Unexpected original bundle bytes');const online=readFileSync(new URL('../games/cursebound/assets/index-native-m5.js',import.meta.url),'utf8');assert(online.includes('await runNativeOnline'));assert(online.includes('oyn:cursebound:online-m5'));});
+
+test('M12 preview native bridge uses exact origins and pins the first valid parent',async()=>{
+ const {trustedNativeOrigins,acceptsTrustedNativeMessage}=await import('../games/cursebound/engine/native-protocol.mjs');
+ const location={hostname:'dancing-gumption-6ba517.netlify.app'},parent={},channel='a'.repeat(32),preview='https://deploy-preview-1--guys-team-web.netlify.app',prod='https://guys-team-web.netlify.app';
+ const event={source:parent,origin:preview,data:{version:5,channel}};
+ assert(trustedNativeOrigins(location).includes(preview));
+ assert(acceptsTrustedNativeMessage(event,parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,origin:preview+'.evil.example'},parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,source:{}},parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,origin:prod},parent,location,channel,preview));
+ assert(!acceptsTrustedNativeMessage({...event,data:{version:5,channel:'b'.repeat(32)}},parent,location,channel));
+});

@@ -19,3 +19,15 @@ test('snapshot rejects fake/non-native, duplicated players, malformed coords, wr
 test('bridge accepts only expected channel and source+origin',()=>{const p={},o='http://localhost:3000',c='a'.repeat(32),e={source:p,origin:o,data:{version:5,channel:c}};assert(validChannel(c));assert(!validChannel('bad'));assert(acceptsMessage(e,p,o,c));assert(!acceptsMessage({...e,source:{}},p,o,c));assert(!acceptsMessage({...e,origin:'https://evil.invalid'},p,o,c));assert(!acceptsMessage({...e,data:{...e.data,channel:'b'.repeat(32)}},p,o,c));assert(!acceptsMessage({...e,data:{...e.data,version:1}},p,o,c));});
 test('bridge validates controls and rejects forged values',()=>{assert(validInput(input()));assert(!validInput(input(0,2)));assert(!validInput(input(0,0,Infinity)));assert(!validInput({...input(),jump:'yes'}));});
 test('exact original asset mapping and solo runtime untouched',()=>{assert.deepEqual(SLOT_IDS,['farqa','hibra','mawja','ranna']);assert.equal(MAP_IDS.arena,'square');assert.equal(parentOrigin({hostname:'localhost'}),'http://localhost:3000');const original=readFileSync(new URL('../games/cursebound/assets/index-mM9nACsS.js',import.meta.url));assert(['15869c21bc37f4149b2ece4cbc375759a0179c7a77f8511492e694a8c24e0dce','151886ca5e146b48b6840325f39cb6deeafb0ce340b3b64562ff98710f4395a3'].includes(createHash('sha256').update(original).digest('hex')),'Unexpected original bundle bytes');const online=readFileSync(new URL('../games/cursebound/assets/index-native-m5.js',import.meta.url),'utf8');assert(online.includes('await runNativeOnline'));assert(online.includes('oyn:cursebound:online-m5'));});
+
+test('M12 preview native bridge uses exact origins and pins the first valid parent',async()=>{
+ const {trustedNativeOrigins,acceptsTrustedNativeMessage}=await import('../games/cursebound/engine/native-protocol.mjs');
+ const location={hostname:'dancing-gumption-6ba517.netlify.app'},parent={},channel='a'.repeat(32),preview='https://deploy-preview-1--guys-team-web.netlify.app',prod='https://guys-team-web.netlify.app';
+ const event={source:parent,origin:preview,data:{version:5,channel}};
+ assert(trustedNativeOrigins(location).includes(preview));
+ assert(acceptsTrustedNativeMessage(event,parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,origin:preview+'.evil.example'},parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,source:{}},parent,location,channel));
+ assert(!acceptsTrustedNativeMessage({...event,origin:prod},parent,location,channel,preview));
+ assert(!acceptsTrustedNativeMessage({...event,data:{version:5,channel:'b'.repeat(32)}},parent,location,channel));
+});

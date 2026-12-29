@@ -24,7 +24,7 @@ function CurseboundPlayer({ar}:{ar:boolean}){
 }
 function CurseboundModes({ar}:{ar:boolean}){
  const [mode,setMode]=useState<'solo'|'online'>('solo');
- useEffect(()=>{const room=new URLSearchParams(window.location.search).get('room');if(room&&/^[A-Za-z0-9_-]{1,80}$/.test(room))setMode('online');},[]);
+ useEffect(()=>{const room=new URLSearchParams(window.location.search).get('room');if((room&&/^[A-Za-z0-9_-]{1,80}$/.test(room))||new URLSearchParams(window.location.search).get('mode')==='online')setMode('online');},[]);
  return <><div className="filters" role="group" aria-label={ar?'وضع اللعب':'Game mode'}>
  <button aria-pressed={mode==='solo'} onClick={()=>setMode('solo')}>{ar?'فردي — اللعبة الأصلية':'Singleplayer — original game'}</button>
  <button aria-pressed={mode==='online'} onClick={()=>setMode('online')}>{ar?'جماعي — المحرك الأصلي':'Multiplayer — original engine'}</button>

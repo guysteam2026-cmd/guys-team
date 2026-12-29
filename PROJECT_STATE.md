@@ -13,3 +13,12 @@
 - CURSEBOUND invitation opens the correct lobby, accepts entire invitation URLs and preserves dash/case; login returns to the invited room automatically. Arena test clearly separated.
 - Two isolated browser sessions with mocked Supabase identity successfully followed invitation/sign-in/auto-join, prepared and loaded both original engines. Full local match and isolated result RPC previously passed.
 - Live Supabase migration applied previously; no completed live match recorded as of last check. Live match with two actual accounts and Render durable outbox hosting remain acceptance gates.
+
+## M13 release candidate — 2026-12-29
+- M12 production acceptance reported by owner: two real accounts played and results saved. Existing database rows retained.
+- Ranked is a separate authenticated public 1v1 queue (FIFO, not skill-banded); both ready starts duel, default map locked, no private rating. Account-level ranked reservation on a single server.
+- Monthly UTC seasons, start 1000 MMR, Elo K=32, Bronze/Silver/Gold/Platinum/Diamond. Ranked ratings, own history, and old casual backfill via additive 007 migration; XP from existing result RPC, atomic idempotency. First three duels against same opponent per UTC day earn rating.
+- Lobby friend invitation routes to CURSEBOUND and uses existing friend/block RPC; existing casual rooms serve as groups, no persistent general party service.
+- 25s reconnect grace, reload-ready resend during loading, server-side input validation and rate limits. Original 3D assets unchanged.
+- Local unit 99/99, SQL regression, legacy + ranked WebSocket acceptance, 12 rooms / 24 active sockets over 5.7 seconds (minimum 339 ticks, 113 snapshots); desktop/mobile browser mock reached both original engines in same ranked match. Browser leave click timed out under headless GPU emulation; server-side result persisted in separate socket test.
+- No commercial release certification: WAN load, durable hosting outbox, distributed matchmaking/reservations, full penetration testing and live ranked result validation remain gates.

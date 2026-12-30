@@ -20,7 +20,7 @@ const ctrl=(o,d={})=>o.r.send('combat-input',{seq:o.seq++,x:0,z:0,yaw:0,guard:fa
 const opt=n=>({token:'m12-test-'+n,protocol:12});const client=()=>new Client('ws://127.0.0.1:'+port);
 async function lobby(count){const a=track(await client().create('cursebound_full',{...opt(1),private:true}));const list=[a];for(let i=2;i<=count;i++)list.push(track(await client().joinById(a.r.roomId,opt(i))));await wait(()=>list.every(o=>o.lobby?.players.length===count),'all join');list.forEach((o,i)=>o.r.send('select',i+4));a.r.send('select-map','workshop');await wait(()=>a.lobby.map==='workshop'&&a.lobby.players.every((p,i)=>p.slot===i+4),'map and kits');list.forEach(o=>o.r.send('ready',true));await wait(()=>a.lobby.players.every(p=>p.ready),'ready');a.r.send('prepare');await wait(()=>list.every(o=>o.combat?.phase==='loading'),'loading');return list;}
 try{
- await wait(async()=>{try{return (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M13';}catch{return false;}},'server');
+ await wait(async()=>{try{return (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M14.1-preview';}catch{return false;}},'server');
  await assert.rejects(client().create('cursebound_full',{token:'m12-test-1',protocol:5}));
  const [a,b]=await lobby(2);a.r.send('native-ready');ctrl(a,{x:1});await delay(250);assert.equal(a.combat.tick,0);b.r.send('native-ready');await wait(()=>a.combat?.phase==='playing'&&a.combat.matchPhase===1,'original intro completes');
  const p0=a.combat.players[0];for(let i=0;i<20;i++){ctrl(a,{x:1,jump:i===5,skill:i===11?1:0});await delay(50);}assert(Math.hypot(a.combat.players[0].x-p0.x,a.combat.players[0].z-p0.z)>.5);assert(validSnapshot(a.combat,a.r.sessionId));assert(validSnapshot(b.combat,b.r.sessionId));

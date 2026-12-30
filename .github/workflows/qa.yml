@@ -12,6 +12,7 @@ jobs:
       - run: npm test
       - run: node scripts/test-cursebound-m12-network.mjs
       - run: node scripts/test-cursebound-m13-network.mjs
+      - run: node scripts/test-m14-skill-network.mjs
       - run: node scripts/test-m13-db.mjs
       - run: node scripts/m12-natural-completion-qa.mjs
       - run: npm run build

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {choosePairs,skillBand} from '../services/game-server/skill-queue.mjs';
+const p=(uid,mmr,joined=0,extra={})=>({uid,mmr,joined,season:'2026-12-01',...extra});
+test('skill queue chooses closest compatible opponent, oldest first',()=>{const pairs=choosePairs([p('a',1000),p('b',1090),p('c',1020),p('d',3000)],0);assert.deepEqual(pairs.map(x=>x.map(y=>y.uid)),[['a','c']]);});
+test('both waits must qualify widened band, cap 600 and never mix seasons',()=>{assert.equal(skillBand(0),100);assert.equal(skillBand(15000),200);assert.equal(skillBand(1000000),600);assert.equal(choosePairs([p('a',1000),p('b',1200,15000)],15000).length,0);assert.equal(choosePairs([p('a',1000),p('b',1200,15000)],30000).length,1);assert.equal(choosePairs([p('a',1000),p('b',1601)],1000000).length,0);assert.equal(choosePairs([p('a',1000),p('b',1000,0,{season:'2027-01-01'})],1000000).length,0);});
+test('never pair pending or assigned entries; no duplicate player',()=>{assert.equal(choosePairs([p('a',1000),p('a',1000),p('b',1000,0,{pairing:true}),p('c',1000,0,{match:'x'})],0).length,0);});

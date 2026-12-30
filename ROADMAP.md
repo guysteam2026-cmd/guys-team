@@ -24,3 +24,14 @@
 | M13.6 | Extended reconnect, loading readiness recovery |
 | M13.7 | Server authority, input validation, same-account queue guard, pair rating cap |
 | M13.8 | 99 local tests, SQL and 24-socket smoke; live deployment and ranked acceptance pending |
+
+| M14 | Advanced multiplayer |
+|---|---|
+| M14.1 | Local preview: server-owned skill-band queue; M13 compatibility retained; deployment gate pending |
+| M14.2 | Persistent parties, invite authorization, member lifecycle |
+| M14.3 | Tournaments, bracket and authoritative progression |
+| M14.4 | Spectator permissions and delayed read-only streams |
+| M14.5 | Replay capture, retention and playback |
+| M14.6 | Shared queue/reservations, server orchestration and durable outbox |
+| M14.7 | Anti-cheat, telemetry and alerting (preview skill counters only) |
+| M14.8 | Extended soak, WAN validation, real account acceptance and deployment |

@@ -1,5 +1,4 @@
-# Resume at M13 release acceptance
-1. Apply additive 007 migration to verified Supabase, verify RLS/grants, preserve existing XP.
-2. Deploy identical tested main commit to Netlify and Render; health M13 and five room types.
-3. Real two-account ranked match: ready, both engines, normal finish, rating deltas and own history after result saved; friend invite from casual room and mobile.
-4. Long-running WAN load, persistent outbox and backup/restore, distributed queue with skill bands, persistent parties, independent security review.
+# Resume at M14.1 preview gate
+1. Production M13 actual two-account Ranked play through normal completion; verify both players' rating/history in Supabase (currently no ranked rows). Keep production unchanged until gate.
+2. Verify M14.1 isolated preview in two browser contexts, cancellation/requeue, inactive assigned player timeout, no-op result for cancelled match, readiness, deploy preview with compatible web/server.
+3. Implement M14.2–M14.8 in order. Consolidate queue protocol after transition; persistent parties first. Distributed locks/queue, persistent outbox, spectator/replay, anti-cheat and extended soak remain unimplemented.

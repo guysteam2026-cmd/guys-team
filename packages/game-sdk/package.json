@@ -1,1 +1,1 @@
-{"name":"@guys-team/game-sdk","version":"0.4.0","type":"module","exports":{".":{"types":"./index.d.ts","default":"./index.js"},"./host":"./host.js"}}
+{"name":"@guys-team/game-sdk","version":"0.4.0","type":"module","exports":{".":{"types":"./index.d.ts","default":"./index.js"},"./host":"./host.js","./registry":{"types":"./registry.d.mts","default":"./registry.mjs"}}}

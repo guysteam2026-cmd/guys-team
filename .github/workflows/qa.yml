@@ -19,6 +19,8 @@ jobs:
       - run: node scripts/test-m14-tournaments-db.mjs
       - run: node scripts/test-m14-tournament-network.mjs
       - run: node scripts/test-m14-runtime-db.mjs
+      - run: node scripts/test-m15-db.mjs
+      - run: python3 scripts/test-m15-archives.py
       - run: node scripts/test-m14-cluster-network.mjs
       - run: node scripts/test-m14-outbox-restart.mjs
       - run: node scripts/test-m14-soak.mjs

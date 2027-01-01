@@ -49,3 +49,4 @@ M14.3 implementation checkpoint: 4/8-player single-elimination, registered roste
 - M15.6 save isolation and achievement read-only
 - M15.7 authorized activation/rollback for registered builds
 - M15.8 original static multi-game inventory and HTTP QA; actual playthroughs, hosted and account acceptance pending
+- M15.9 private compiled standalone game hosting (14 releases), opt-in pinned preview catalog, browser smoke tests; desktop/mobile gameplay and public access acceptance pending.

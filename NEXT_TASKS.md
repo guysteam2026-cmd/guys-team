@@ -8,3 +8,7 @@
 - Approve hosting and visibility for compiled private releases (keep source private).
 - Verify actual desktop/mobile gameplay and local save for each original game; add SDK adapter and cloud-save acceptance per title.
 - Finish two-account M14 Ranked and four-account tournament on hosted staging before production. Native multiplayer adapters for new titles are separate integration tasks.
+
+## M15.9 follow-up
+- Private artifact hosting is complete; keep production unchanged and preview flag off there. Use `docs/M15.9_HOSTING.md` for the fixed release and owner-only access.
+- Test all 14 games on GPU-capable desktop and mobile; verify full playthroughs, controls, local saves and isolation; then obtain approval for public access and staged platform activation. Never transmit account data to the shared game origin. Integrate SDK/multiplayer per game separately.

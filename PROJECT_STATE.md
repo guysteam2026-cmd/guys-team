@@ -51,3 +51,8 @@
 
 ## M15 RC — integration foundation
 Registry, SDK capability discovery, private artifact staging, separate-origin launcher, reviewed release selection, scoped cloud saves and admin publication. 14 additional original static releases downloaded privately and checked by HTTP asset hashes; no private game files committed. Only CURSEBOUND has a native online adapter. Runtime game playthroughs, public hosting and real account acceptance still pending. See docs/M15_INTEGRATION.md.
+
+## M15.9 — private hosted game collection (2027-01-01)
+- Netlify owner-only compiled game library deployed, 14 original games, 423 files. Existing production platform and Render unchanged. See `docs/M15.9_HOSTING.md` for pinned URLs, scope and device-test limitations.
+- Opt-in M15 preview catalog links with narrowly scoped standalone shared-origin exception; default disabled. No SDK account bridge or cloud/multiplayer activation for these games. Local registry/unit suite: 113/113.
+- Hosted titles load; Pixel Rift battle entry and AUTO confirmed. Twelve GPU-blocked and one boot pending; full real-device gameplay not accepted yet.

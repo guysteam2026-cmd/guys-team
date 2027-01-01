@@ -19,7 +19,7 @@ export class CurseboundPartyRoom extends CurseboundFullRoom{
  async onAuth(c,o){if(![12,14].includes(o?.protocol))throw Error('Compatible signed-in client required');const {uid}=await super.onAuth(c,{...o,protocol:12});const p=await currentParty(o.token,uid,this.partyId);
   if(!this.identities.size&&p.is_leader!==true)throw Error('Party leader must open the room');return {uid,leader:p.is_leader===true};
  }
- async onJoin(c,o,a){if(!this.identities.size){if(!a?.leader)throw Error('Party leader must open the room');await serverPartyRPC('party_publish_room',{p_player:a.uid,p_party:this.partyId,p_room:this.roomId});}super.onJoin(c,o,a);this.tokens.set(c.sessionId,o.token);}
+ async onJoin(c,o,a){if(!this.identities.size){if(!a?.leader)throw Error('Party leader must open the room');await serverPartyRPC('party_publish_room',{p_player:a.uid,p_party:this.partyId,p_room:this.roomId});}await super.onJoin(c,o,a);this.tokens.set(c.sessionId,o.token);}
  async prepare(id){
   if(this.checking||this.combat||this.lobby.host!==id||this.lobby.players.size<2||![...this.lobby.players.values()].every(p=>p.ready))return;
   this.checking=true;const ids=[...this.identities.entries()];

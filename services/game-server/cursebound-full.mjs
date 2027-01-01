@@ -3,7 +3,7 @@ import {Match,kits,maps,states,phases,command} from '../../games/cursebound/engi
 const slots=['farqa','hibra','mawja','ranna','zawba','sakhro','thillo'];
 const mapName={arena:'square',garden:'garden',river:'river',roofs:'roofs',workshop:'workshop'};
 const bools=['attack','jump','guard','dash','hold','ult'];
-const valid=(d)=>d&&Number.isSafeInteger(d.seq)&&d.seq>=0&&Number.isFinite(d.x)&&Math.abs(d.x)<=1&&Number.isFinite(d.z)&&Math.abs(d.z)<=1&&Number.isFinite(d.yaw)&&Math.abs(d.yaw)<=Math.PI&&bools.every(k=>typeof d[k]==='boolean')&&Number.isInteger(d.skill)&&d.skill>=0&&d.skill<=4;
+const valid=(d)=>d&&typeof d==='object'&&!Array.isArray(d)&&Number.isSafeInteger(d.seq)&&d.seq>=0&&d.seq<=1000000&&Number.isFinite(d.x)&&Math.abs(d.x)<=1&&Number.isFinite(d.z)&&Math.abs(d.z)<=1&&Number.isFinite(d.yaw)&&Math.abs(d.yaw)<=Math.PI&&bools.every(k=>typeof d[k]==='boolean')&&Number.isInteger(d.skill)&&d.skill>=0&&d.skill<=4;
 const primitive=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v)));
 export class FullCombat{
  constructor(ids,{map='arena',slots:chosen={},seed=randomInt(2147483647)}={}){
@@ -13,7 +13,7 @@ export class FullCombat{
   this.match=new Match({mode:'ffa',arena:maps.findIndex(m=>m.id===mapName[map]),seed,seats:[...this.players.values()].map(p=>({name:'',kit:kits.findIndex(k=>k.id===slots[p.slot-1]),bot:false}))});
  }
  markLoaded(id){if(this.phase!=='loading'||!this.players.has(id)||this.disconnected.has(id))return false;this.loaded.add(id);if(this.loaded.size===this.players.size)this.phase='playing';return true;}
- input(id,d){const p=this.players.get(id);if(!p||this.phase!=='playing'||this.disconnected.has(id)||this.departed.has(id)||!valid(d)||d.seq<=p.seq)return false;
+ input(id,d){const p=this.players.get(id);if(!p||this.phase!=='playing'||this.disconnected.has(id)||this.departed.has(id)||!valid(d)||d.seq<=p.seq||d.seq-p.seq>2048)return false;
   const n=Math.max(1,Math.hypot(d.x,d.z));p.seq=d.seq;p.last=this.tickNo;Object.assign(p.cmd,{mx:d.x/n,mz:d.z/n,yaw:d.yaw,block:d.guard,hold:d.hold});
   for(const [a,b] of [['m1','attack'],['jump','jump'],['dash','dash'],['ult','ult']])p.edges[a] ||=d[b];if(d.skill)p.edges.skill=d.skill;return true;}
  step(){if(this.phase==='loading'){if(++this.loadTicks>=5400)this.finish(null,'load-timeout');return;}if(this.phase!=='playing')return;

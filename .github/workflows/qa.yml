@@ -18,6 +18,10 @@ jobs:
       - run: node scripts/test-m14-party-network.mjs
       - run: node scripts/test-m14-tournaments-db.mjs
       - run: node scripts/test-m14-tournament-network.mjs
+      - run: node scripts/test-m14-runtime-db.mjs
+      - run: node scripts/test-m14-cluster-network.mjs
+      - run: node scripts/test-m14-outbox-restart.mjs
+      - run: node scripts/test-m14-soak.mjs
       - run: node scripts/m12-natural-completion-qa.mjs
       - run: npm run build
       - run: npm audit --audit-level=high

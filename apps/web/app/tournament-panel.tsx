@@ -1,0 +1,23 @@
+'use client';
+import {useEffect,useState} from 'react';
+import Link from 'next/link';
+import {db} from './account';
+type Entry={player:string;seed:number;name:string};
+type Fixture={id:string;round:number;position:number;a:string|null;b:string|null;winner:string|null;room:string|null};
+type Event={id:string;owner:string;title:string;size:number;status:string;champion:string|null;joined:boolean;entries:Entry[];fixtures:Fixture[]};
+export default function TournamentPanel({ar}:{ar:boolean}){
+ const t=(en:string,a:string)=>ar?a:en;
+ const [events,setEvents]=useState<Event[]>([]),[uid,setUid]=useState<string|null>(null),[title,setTitle]=useState(''),[size,setSize]=useState(4),[busy,setBusy]=useState(false),[status,setStatus]=useState('loading'),[error,setError]=useState('');
+ async function load(){if(!db){setStatus('config');return;}const {data:{session}}=await db.auth.getSession();setUid(session?.user.id??null);if(!session){setEvents([]);setStatus('login');return;}const {data,error}=await db.rpc('tournament_state');if(error){setEvents([]);setStatus('error');return;}setEvents(Array.isArray(data)?data:[]);setStatus('ready');}
+ useEffect(()=>{void load();const timer=setInterval(()=>void load(),5000);return()=>clearInterval(timer);},[]);
+ async function action(name:string,id?:string){if(!db||busy)return;setBusy(true);setError('');try{const {error}=await db.rpc('tournament_action',{p_action:name,p_event:id??null,p_title:name==='create'?title:null,p_size:name==='create'?size:null});if(error)throw error;if(name==='create')setTitle('');await load();}catch{setError(t('Action unavailable. Refresh and check capacity or your permissions.','الإجراء غير متاح. حدّث الصفحة وتحقق من العدد والصلاحيات.'));}finally{setBusy(false);}}
+ if(status!=='ready')return <p>{status==='login'?t('Sign in to enter tournaments.','سجل الدخول للمشاركة في البطولات.'):status==='error'?t('Tournament service unavailable.','خدمة البطولات غير متاحة.'):t('Loading tournaments…','جار تحميل البطولات…')}</p>;
+ return <div><h2>{t('CURSEBOUND tournaments','بطولات CURSEBOUND')}</h2><p>{t('Free entry · 4 or 8 players · single elimination · draws replayed','دخول مجاني · ٤ أو ٨ لاعبين · إقصاء مباشر · إعادة التعادل')}</p>
+ <div className="filters"><input aria-label={t('Tournament title','اسم البطولة')} value={title} maxLength={48} onChange={e=>setTitle(e.target.value)}/><select aria-label={t('Capacity','السعة')} value={size} onChange={e=>setSize(Number(e.target.value))}><option value={4}>4</option><option value={8}>8</option></select><button className="primary" disabled={busy||title.trim().length<3} onClick={()=>void action('create')}>{t('Create tournament','إنشاء بطولة')}</button><button onClick={()=>void load()}>{t('Refresh','تحديث')}</button></div>
+ {error&&<p role="alert">{error}</p>}{!events.length&&<p>{t('No tournaments yet.','لا توجد بطولات بعد.')}</p>}
+ {events.map(e=>{const name=(id:string|null)=>id?e.entries.find(n=>n.player===id)?.name??id.slice(0,8):t('Pending','بانتظار التأهل');return <article key={e.id} className="empty" style={{marginTop:16}}><h3>{e.title}</h3><p>{e.entries.length}/{e.size} · {({open:t('Registration','التسجيل'),running:t('In progress','جارية'),finished:t('Finished','منتهية'),cancelled:t('Cancelled','ملغاة')} as Record<string,string>)[e.status]}</p>
+ {e.status==='open'&&<div className="filters">{!e.joined&&<button disabled={busy||e.entries.length>=e.size} onClick={()=>void action('join',e.id)}>{t('Register','تسجيل')}</button>}{e.joined&&uid!==e.owner&&<button disabled={busy} onClick={()=>void action('leave',e.id)}>{t('Withdraw','انسحاب')}</button>}{uid===e.owner&&<><button disabled={busy||e.entries.length!==e.size} onClick={()=>void action('start',e.id)}>{t('Start bracket','بدء البطولة')}</button><button disabled={busy} onClick={()=>void action('cancel',e.id)}>{t('Cancel','إلغاء')}</button></>}</div>}
+ {e.status==='open'&&<p>{e.entries.map(n=>n.name).join(' · ')}</p>}{e.champion&&<p><strong>{t('Champion','البطل')}: {name(e.champion)}</strong></p>}
+ {e.fixtures.length>0&&<div className="tournament-bracket">{[...new Set(e.fixtures.map(f=>f.round))].map(r=><div key={r}><h4>{r===Math.log2(e.size)?t('Final','النهائي'):t('Round','الجولة')+' '+r}</h4>{e.fixtures.filter(f=>f.round===r).map(f=><div className="tournament-fixture" key={f.id}><div>{name(f.a)} {f.winner&&f.winner===f.a?'✓':''}</div><div>{name(f.b)} {f.winner&&f.winner===f.b?'✓':''}</div>{!f.winner&&f.a&&f.b&&(uid===f.a||uid===f.b)&&e.status==='running'&&<Link className="primary" href={'/play/cursebound?mode=online&tournament='+encodeURIComponent(f.id)+(f.room?'&fixtureRoom='+encodeURIComponent(f.room):'')}>{f.room?t('Join fixture','انضم للمواجهة'):t('Open fixture','افتح المواجهة')}</Link>}</div>)}</div>)}</div>}
+ </article>})}</div>;
+}

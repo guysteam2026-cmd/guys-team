@@ -18,7 +18,7 @@ const track=r=>{const o={r,lobby:null,combat:null,seq:0,snapshots:0};r.onMessage
 const input=(o,extra={})=>o.r.send('combat-input',{seq:o.seq++,x:1,z:0,yaw:0,guard:false,attack:false,jump:false,dash:false,hold:false,ult:false,skill:0,...extra});
 const joinRank=async n=>track(await client().joinOrCreate('cursebound_ranked',opts(n)));
 try{
- await wait(async()=> (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M14.2-preview','health');
+ await wait(async()=> (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M14.3-preview','health');
  await assert.rejects(client().joinOrCreate('cursebound_ranked',{...opts(1),protocol:12}));
  const a=await joinRank(1),b=await joinRank(2);assert.equal(a.r.roomId,b.r.roomId);
  await assert.rejects(client().joinOrCreate('cursebound_ranked',opts(1)));

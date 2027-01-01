@@ -8,7 +8,7 @@ const authPort=await listen(mock),temp=createServer(),port=await listen(temp);aw
 const rooms=[];const client=()=>new Client('ws://127.0.0.1:'+port);const opts=n=>({token:'test-'+n,protocol:14,partyId});const wait=async(fn,label,ms=12000)=>{const end=Date.now()+ms;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch{}await delay(40);}throw Error('Timeout: '+label);};
 const track=r=>{rooms.push(r);const m={r,lobby:null,combat:null,error:null};r.onMessage('lobby',s=>m.lobby=s);r.onMessage('combat',s=>m.combat=s);r.onMessage('party-error',s=>m.error=s);return m;};
 try{
- await wait(async()=> (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M14.2-preview','health');
+ await wait(async()=> (await (await fetch('http://127.0.0.1:'+port+'/health')).json()).release==='M14.3-preview','health');
  await assert.rejects(client().create('cursebound_party',opts(2)));await assert.rejects(client().create('cursebound_party',opts(3)));await assert.rejects(client().create('cursebound_party',{...opts(1),partyId:uid(91)}));
  const a=track(await client().create('cursebound_party',opts(1)));assert.equal(roomCode,a.r.roomId);
  await assert.rejects(client().joinById(a.r.roomId,opts(3)));

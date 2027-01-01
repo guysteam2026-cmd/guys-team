@@ -1,4 +1,5 @@
-# Resume at M14.3 preview gate
-1. Production M13: two real signed-in accounts, ranked match through normal completion, verify both players' MMR/history. Production currently unchanged.
-2. Isolated staging: apply 008 and 009 only on verified staging database, confirm private schema is not exposed, run advisors, verify M14.1/M14.2 browser acceptance and four real accounts through tournament semifinal/final; test duplicate room attempts, sign-in, draw replay, disconnect/reconnect, bracket/champion and both accounts' history. Check off account-deletion policy and operational recovery of abandoned fixtures; reconcile outbox before any operator release.
-3. M14.4 spectator with explicit permissions and read-only delayed streams; M14.5 replay; M14.6 shared orchestration/durable recovery; M14.7 telemetry/security; M14.8 soak and deployment. No production release before gate.
+# Resume at M14.8 release candidate
+1. M14.4 and M14.5 skipped at owner's request. M14.6/7 implementation and M14.8 local automated QA complete. Keep M13 on production until staging acceptance.
+2. Provision separate staging Supabase, Render, Netlify (free plan only with owner approval), apply all 001–011, verify service role grants and advisors. Configure direct WSS and test without production keys. Release branch `release/m14-rc`; no forced merge.
+3. Test real accounts in hosted staged ranked match through normal completion and verify both results/MMR; skill/party and four-account tournament through final; mobile/WAN and backup/restart. Production M13 ranked acceptance also outstanding. Configure persistent outbox disk and distinct endpoints before enabling cluster.
+4. Obtain owner acceptance; apply pending additive migrations to verified production and coordinate backend-first, then Netlify web release. Recheck health, actual match results and no regressions. Staged testing is not commercial certification.

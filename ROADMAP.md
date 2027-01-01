@@ -30,11 +30,11 @@
 | M14.1 | Local preview: server-owned skill-band queue; M13 compatibility retained; deployment gate pending |
 | M14.2 | Persistent parties, invite authorization, member lifecycle |
 | M14.3 | Tournaments, bracket and authoritative progression |
-| M14.4 | Spectator permissions and delayed read-only streams |
-| M14.5 | Replay capture, retention and playback |
-| M14.6 | Shared queue/reservations, server orchestration and durable outbox |
-| M14.7 | Anti-cheat, telemetry and alerting (preview skill counters only) |
-| M14.8 | Extended soak, WAN validation, real account acceptance and deployment |
+| M14.4 | Skipped by owner — spectator |
+| M14.5 | Skipped by owner — replay |
+| M14.6 | RC: optional PostgreSQL worker registry, routing, capacity, globally fenced ranked leases |
+| M14.7 | RC: traffic/input checks, auth/matchmaker caps, aggregate telemetry, durable result outbox |
+| M14.8 | RC: extended local soak and release workflow; hosted acceptance remains gated |
 
 M14.2 implementation checkpoint: local persistent party lifecycle, server-published private native room and authorization tests complete; separate preview branch. Real account and deployment acceptance pending.
 

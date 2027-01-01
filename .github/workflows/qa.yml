@@ -16,6 +16,8 @@ jobs:
       - run: node scripts/test-m13-db.mjs
       - run: node scripts/test-m14-parties-db.mjs
       - run: node scripts/test-m14-party-network.mjs
+      - run: node scripts/test-m14-tournaments-db.mjs
+      - run: node scripts/test-m14-tournament-network.mjs
       - run: node scripts/m12-natural-completion-qa.mjs
       - run: npm run build
       - run: npm audit --audit-level=high

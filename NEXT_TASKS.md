@@ -3,3 +3,8 @@
 2. Provision separate staging Supabase, Render, Netlify (free plan only with owner approval), apply all 001–011, verify service role grants and advisors. Configure direct WSS and test without production keys. Release branch `release/m14-rc`; no forced merge.
 3. Test real accounts in hosted staged ranked match through normal completion and verify both results/MMR; skill/party and four-account tournament through final; mobile/WAN and backup/restart. Production M13 ranked acceptance also outstanding. Configure persistent outbox disk and distinct endpoints before enabling cluster.
 4. Obtain owner acceptance; apply pending additive migrations to verified production and coordinate backend-first, then Netlify web release. Recheck health, actual match results and no regressions. Staged testing is not commercial certification.
+
+## M15 acceptance
+- Approve hosting and visibility for compiled private releases (keep source private).
+- Verify actual desktop/mobile gameplay and local save for each original game; add SDK adapter and cloud-save acceptance per title.
+- Finish two-account M14 Ranked and four-account tournament on hosted staging before production. Native multiplayer adapters for new titles are separate integration tasks.

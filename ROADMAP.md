@@ -39,3 +39,13 @@
 M14.2 implementation checkpoint: local persistent party lifecycle, server-published private native room and authorization tests complete; separate preview branch. Real account and deployment acceptance pending.
 
 M14.3 implementation checkpoint: 4/8-player single-elimination, registered roster, private native rooms, atomic verified bracket advancement and retry. Local SQL/network/regression/build green; staging and operational recovery gates outstanding.
+
+## M15
+- M15.1 SDK capabilities and bounded game-scoped saves
+- M15.2 confirmed/planned/reviewed release registry
+- M15.3 private archived/clean source artifact staging and SHA-256 checks; hosting/deploy approval pending
+- M15.4 separate-origin standalone launcher and opaque SDK player
+- M15.5 explicit adapter routing; CURSEBOUND only, new engines pending
+- M15.6 save isolation and achievement read-only
+- M15.7 authorized activation/rollback for registered builds
+- M15.8 original static multi-game inventory and HTTP QA; actual playthroughs, hosted and account acceptance pending

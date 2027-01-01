@@ -37,3 +37,5 @@
 | M14.8 | Extended soak, WAN validation, real account acceptance and deployment |
 
 M14.2 implementation checkpoint: local persistent party lifecycle, server-published private native room and authorization tests complete; separate preview branch. Real account and deployment acceptance pending.
+
+M14.3 implementation checkpoint: 4/8-player single-elimination, registered roster, private native rooms, atomic verified bracket advancement and retry. Local SQL/network/regression/build green; staging and operational recovery gates outstanding.

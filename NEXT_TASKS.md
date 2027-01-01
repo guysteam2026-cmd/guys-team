@@ -1,4 +1,4 @@
-# Resume at M14.2 preview gate
+# Resume at M14.3 preview gate
 1. Production M13: two real signed-in accounts, ranked match through normal completion, verify both players' MMR/history. Production currently unchanged.
-2. Isolated M14.1/M14.2 preview: apply additive 008 to a verified staging database only; confirm private schema is not exposed, run advisors and actual two-account browser acceptance (create/invite/accept/reload, party-only room, ready, result, leave, leader transfer/block). Coordinate version-matched web and game-server before production release.
-3. M14.3 competitive tournament brackets and verified server result advancement; then M14.4 spectator, M14.5 replay, M14.6 orchestration, M14.7 telemetry/security, M14.8 longer soak and deployment. Do not claim live release until real acceptance.
+2. Isolated staging: apply 008 and 009 only on verified staging database, confirm private schema is not exposed, run advisors, verify M14.1/M14.2 browser acceptance and four real accounts through tournament semifinal/final; test duplicate room attempts, sign-in, draw replay, disconnect/reconnect, bracket/champion and both accounts' history. Check off account-deletion policy and operational recovery of abandoned fixtures; reconcile outbox before any operator release.
+3. M14.4 spectator with explicit permissions and read-only delayed streams; M14.5 replay; M14.6 shared orchestration/durable recovery; M14.7 telemetry/security; M14.8 soak and deployment. No production release before gate.
